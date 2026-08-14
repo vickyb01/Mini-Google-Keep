@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Mini Keep - A modern, fast, responsive Google Keep clone for taking notes with colors, search, and local persistence.">
+  <title>Mini Keep - Modern Note Taking App</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="app-header">
+    <div class="header-left">
+      <div class="logo">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z" />
+          <path d="M9 21h6" />
+        </svg>
+        <span class="logo-text">Mini Google Keep</span>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <div class="search-box">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search notes by title or content..." aria-label="Search notes">
+        <button id="clearSearchBtn" class="clear-search-btn hidden" aria-label="Clear search">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button id="openAddModalBtn" class="btn btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Add Note</span>
+      </button>
+      <button id="clearAllBtn" class="btn btn-outline-danger">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
+        <span>Clear All</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-container">
+
+    <div id="searchBarIndicator" class="search-indicator hidden">
+      <span>Showing results for "<strong id="searchQueryText"></strong>"</span>
+      <button id="resetSearchBtn" class="btn-text">Show all notes</button>
+    </div>
+
+    <section id="notesGrid" class="notes-grid" aria-label="Notes List">
+    </section>
+
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon-wrapper">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+      </div>
+      <h2>No notes yet</h2>
+      <p>Create your first note to capture ideas, reminders, and thoughts.</p>
+      <button id="emptyStateAddBtn" class="btn btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Add Note</span>
+      </button>
+    </div>
+
+    <div id="searchEmptyState" class="empty-state hidden">
+      <div class="empty-icon-wrapper">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <line x1="8" y1="11" x2="14" y2="11"></line>
+        </svg>
+      </div>
+      <h2>No matching notes</h2>
+      <p>We couldn't find any notes matching your search criteria.</p>
+      <button id="clearSearchStateBtn" class="btn btn-secondary">Clear Search Filter</button>
+    </div>
+  </main>
+
+  <div id="noteModal" class="modal-overlay hidden" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Note</h2>
+        <button id="closeModalBtn" class="close-btn" aria-label="Close modal">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="noteForm" novalidate>
+        <div class="modal-body">
+          <div id="formValidationError" class="alert-danger hidden" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span id="validationErrorText">Please fill in both the Title and Description.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="noteTitleInput">Title <span class="required">*</span></label>
+            <input type="text" id="noteTitleInput" placeholder="Enter note title..." maxlength="120" autocomplete="off"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="noteDescInput">Description <span class="required">*</span></label>
+            <textarea id="noteDescInput" rows="5" placeholder="Write your note details here..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Note Color</label>
+            <div id="colorPalette" class="color-palette">
+              <label class="color-option color-default" title="Default White">
+                <input type="radio" name="noteColor" value="default" checked>
+                <span class="swatch"></span>
+              </label>
+              <label class="color-option color-yellow" title="Light Yellow">
+                <input type="radio" name="noteColor" value="yellow">
+                <span class="swatch"></span>
+              </label>
+              <label class="color-option color-green" title="Light Green">
+                <input type="radio" name="noteColor" value="green">
+                <span class="swatch"></span>
+              </label>
+              <label class="color-option color-blue" title="Light Blue">
+                <input type="radio" name="noteColor" value="blue">
+                <span class="swatch"></span>
+              </label>
+              <label class="color-option color-pink" title="Light Pink">
+                <input type="radio" name="noteColor" value="pink">
+                <span class="swatch"></span>
+              </label>
+              <label class="color-option color-purple" title="Light Purple">
+                <input type="radio" name="noteColor" value="purple">
+                <span class="swatch"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelModalBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="saveNoteBtn" class="btn btn-primary">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-overlay hidden" aria-hidden="true" role="dialog" aria-labelledby="confirmTitle">
+    <div class="modal-card modal-confirm">
+      <div class="confirm-header">
+        <div class="confirm-icon-wrapper danger">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <h3 id="confirmTitle">Confirm Action</h3>
+      </div>
+      <div class="confirm-body">
+        <p id="confirmMessage">Are you sure you want to perform this action?</p>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelConfirmBtn" class="btn btn-secondary">Cancel</button>
+        <button id="actionConfirmBtn" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Note body gradient -->
+    <linearGradient id="noteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff176"/>
+      <stop offset="40%" stop-color="#ffeb3b"/>
+      <stop offset="100%" stop-color="#fbc02d"/>
+    </linearGradient>
+
+    <!-- Folded corner gradient -->
+    <linearGradient id="foldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#fffde7"/>
+      <stop offset="100%" stop-color="#ffee58"/>
+    </linearGradient>
+
+    <!-- Drop shadow for sticky note -->
+    <filter id="shadow" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#92400e" flood-opacity="0.28"/>
+    </filter>
+
+    <!-- Fold shadow -->
+    <filter id="foldShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-6" dy="8" stdDeviation="7" flood-color="#78350f" flood-opacity="0.35"/>
+    </filter>
+
+    <!-- Bulb Gradient -->
+    <linearGradient id="bulbGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffecb3"/>
+      <stop offset="40%" stop-color="#ffb70d"/>
+      <stop offset="100%" stop-color="#f57c00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sticky Note Body with Rounded Corners -->
+  <path d="M 104,56 
+           H 352 
+           L 456,160 
+           V 408 
+           A 40,40 0 0 1 416,448 
+           H 96 
+           A 40,40 0 0 1 56,408 
+           V 96 
+           A 40,40 0 0 1 96,56 Z" 
+        fill="url(#noteGrad)" 
+        filter="url(#shadow)"/>
+
+  <!-- Folded Corner Flap -->
+  <path d="M 352,56 
+           L 456,160 
+           H 384 
+           A 32,32 0 0 1 352,128 
+           Z" 
+        fill="url(#foldGrad)" 
+        filter="url(#foldShadow)"/>
+
+  <!-- Lightbulb Illustration (Center) -->
+  <g transform="translate(256, 262)">
+    <!-- Radiance Rays -->
+    <path d="M 0,-125 V -102 
+             M -68,-92 L -52,-76 
+             M 68,-92 L 52,-76 
+             M -96,-32 L -74,-26 
+             M 96,-32 L 74,-26" 
+          stroke="#92400e" 
+          stroke-width="13" 
+          stroke-linecap="round"/>
+
+    <!-- Outer Bulb Shape -->
+    <path d="M -58,-12 
+             C -82,-38 -76,-82 -44,-104 
+             C -16,-120 22,-120 50,-104 
+             C 82,-82 88,-38 64,-12 
+             C 50,10 40,26 40,48 
+             H -40 
+             C -40,26 -50,10 -58,-12 Z" 
+          fill="url(#bulbGrad)" 
+          stroke="#78350f" 
+          stroke-width="11" 
+          stroke-linejoin="round"/>
+
+    <!-- Specular Highlight -->
+    <ellipse cx="-24" cy="-66" rx="15" ry="26" transform="rotate(-28 -24 -66)" fill="#ffffff" opacity="0.75"/>
+
+    <!-- Filament -->
+    <path d="M -18,48 V 2 M 18,48 V 2 M -18,2 Q 0,-26 18,2" 
+          fill="none" 
+          stroke="#92400e" 
+          stroke-width="8" 
+          stroke-linecap="round"/>
+
+    <!-- Screw Base / Cap -->
+    <path d="M -36,48 H 36 V 68 A 10,10 0 0 1 26,78 H -26 A 10,10 0 0 1 -36,68 Z" fill="#4b5563" stroke="#1f2937" stroke-width="8"/>
+    <path d="M -28,78 H 28 V 94 A 8,8 0 0 1 20,102 H -20 A 8,8 0 0 1 -28,94 Z" fill="#374151" stroke="#1f2937" stroke-width="8"/>
+    <path d="M -16,102 H 16 Q 0,118 -16,102" fill="#1f2937"/>
+  </g>
+</svg>
